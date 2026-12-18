@@ -3,6 +3,14 @@
 <meta name="theme-color" content="#14429a">
 <link rel="apple-touch-icon" href="icon-192.png">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ETS AL MAKTOUM MOURCHID QUINCAILLERIE</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3d91">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="E.A.M.Q">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <style>
 :root{--navy:#14429a;--navy2:#08205c;--gold:#aeb6bd;--gold2:#e6eaed;--bg:#f2f5fb;--card:#fff;--tx:#0a1430;--mut:#1f2f52;--bd:#8a9bb5;--red:#c0392b;--grn:#1e8e5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{color-scheme:light}body{margin:0;white-space:nowrap;background:var(--bg);color:var(--tx);font:800 17px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
@@ -345,7 +353,34 @@ l.qte=v;el.value=v;cu();pg()}
 
 let pm='Espèces';
 draw();
-</script></body>
+</script>
+<button id="installBtn" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0b3d91;color:#fff;border:none;padding:14px 22px;border-radius:30px;font-weight:bold;z-index:9999;">📲 Installer l'application</button>
+
+<script>
+let deferredPrompt;
+const btn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  btn.style.display = 'block';
+});
+
+btn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  btn.style.display = 'none';
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script>
+</body>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
